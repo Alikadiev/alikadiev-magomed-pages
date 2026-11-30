@@ -8,6 +8,7 @@ permissions:
 concurrency:
   group: github-pages
   cancel-in-progress: true
+
 jobs:
   prepare:
     permissions:
@@ -16,146 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Restore and verify compiled website
+      - name: Restore and verify the complete static build
+        shell: bash
         run: |
-          cat site-build.part-* > site-build.tar.gz
-          sha256sum --check site-build.sha256
-          mkdir _site
-          tar -xzf site-build.tar.gz -C _site
-          sha256sum --check site-update.sha256
-          tar -xzf site-update.tar.gz -C _site
-          test -f _site/projects/sadovye-kashpo/index.html
-          sha256sum --check grot-update.sha256
-          tar -xzf grot-update.tar.gz -C _site
-          test -f _site/projects/skalny-domik-grot/index.html
-          sha256sum --check gallery-update.sha256
-          tar -xzf gallery-update.tar.gz -C _site
-          sha256sum --check painting-color-update.sha256
-          tar -xzf painting-color-update.tar.gz -C _site
-          sha256sum --check painting-depth-update.sha256
-          tar -xzf painting-depth-update.tar.gz -C _site
-          sha256sum --check waterfall-524-update.sha256
-          tar -xzf waterfall-524-update.tar.gz -C _site
-          test -f _site/paintings/vodopad-524/index.html
-          sha256sum --check painting-card-details-update.sha256
-          tar -xzf painting-card-details-update.tar.gz -C _site
-          sha256sum --check painting-serif-update.sha256
-          tar -xzf painting-serif-update.tar.gz -C _site
-          sha256sum --check painting-cormorant-update.sha256
-          tar -xzf painting-cormorant-update.tar.gz -C _site
-          cat paintings-replacement-update.part-* > paintings-replacement-update.tar.gz
-          sha256sum --check paintings-replacement-update.sha256
-          rm -rf _site/paintings _site/images/paintings
-          tar -xzf paintings-replacement-update.tar.gz -C _site
-          test -f _site/paintings/zakat-525/index.html
-          test -f _site/paintings/akhmedkent/index.html
-          test ! -e _site/paintings/rabota-01
-          test ! -e _site/images/paintings/painting-1.png
-          sha256sum --check painting-compact-update.sha256
-          tar -xzf painting-compact-update.tar.gz -C _site
-          test -f _site/paintings/index.html
-          sha256sum --check heading-wrap-update.sha256
-          tar -xzf heading-wrap-update.tar.gz -C _site
-          test -f _site/paintings/index.html
-          cat free-copies-update.part-* > free-copies-update.tar.gz
-          sha256sum --check free-copies-update.sha256
-          tar -xzf free-copies-update.tar.gz -C _site
-          test -f _site/paintings/tanets-sredi-mechey-512/index.html
-          test -f _site/paintings/buket-v-siney-vaze-kopiya/index.html
-          cat grot-photos-update.part-* > grot-photos-update.tar.gz
-          sha256sum --check grot-photos-update.sha256
-          rm -rf _site/images/projects/skalny-domik-grot
-          tar -xzf grot-photos-update.tar.gz -C _site
-          test -f _site/images/projects/skalny-domik-grot/grot-01.jpeg
-          test -f _site/images/projects/skalny-domik-grot/grot-17.jpeg
-          test ! -e _site/images/projects/skalny-domik-grot/IMG_20260915_202439.jpg
-          cat grot-recalc-update.part-* > grot-recalc-update.tar.gz
-          sha256sum --check grot-recalc-update.sha256
-          rm -rf _site/images/projects/skalny-domik-grot
-          tar -xzf grot-recalc-update.tar.gz -C _site
-          test -f _site/images/projects/skalny-domik-grot/grot-recalc-01.jpg
-          test -f _site/images/projects/skalny-domik-grot/grot-recalc-17.jpeg
-          test ! -e _site/images/projects/skalny-domik-grot/grot-01.jpeg
-          cat spring-study-update.part-* > spring-study-update.tar.gz
-          sha256sum --check spring-study-update.sha256
-          tar -xzf spring-study-update.tar.gz -C _site
-          test -f _site/paintings/predchuvstvie-vesny-000/index.html
-          test -f _site/images/paintings/predchuvstvie-vesny-000-framed.png
-          sha256sum --check grot-specs-update.sha256
-          tar -xzf grot-specs-update.tar.gz -C _site
-          test -f _site/projects/skalny-domik-grot/index.html
-          sha256sum --check about-biography-update.sha256
-          tar -xzf about-biography-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check about-review-update.sha256
-          tar -xzf about-review-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check about-wiki-update.sha256
-          tar -xzf about-wiki-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check about-hero-update.sha256
-          tar -xzf about-hero-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check about-birth-update.sha256
-          tar -xzf about-birth-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check about-name-update.sha256
-          tar -xzf about-name-update.tar.gz -C _site
-          test -f _site/about/index.html
-          sha256sum --check grot-extra-update.sha256
-          tar -xzf grot-extra-update.tar.gz -C _site
-          sha256sum --check grot-extra-assets.sha256
-          cp grot-extra-assets/* _site/images/projects/skalny-domik-grot/
-          test -f _site/images/projects/skalny-domik-grot/grot-extra-12.jpeg
-          test -f _site/projects/skalny-domik-grot/index.html
-          sha256sum --check six-studies-update.sha256
-          tar -xzf six-studies-update.tar.gz -C _site
-          sha256sum --check author-studies-assets.sha256
-          cp author-studies-assets/* _site/images/paintings/
-          test -f _site/paintings/k-oseni-119/index.html
-          test -f _site/paintings/seryy-den-249/index.html
-          sha256sum --check messengers-update.sha256
-          tar -xzf messengers-update.tar.gz -C _site
-          test -f _site/contacts/index.html
-          test -f _site/icons/whatsapp.svg
-          sha256sum --check messenger-badges-update.sha256
-          tar -xzf messenger-badges-update.tar.gz -C _site
-          test -f _site/icons/max.svg
-          sha256sum --check remove-copy-2012-update.sha256
-          tar -xzf remove-copy-2012-update.tar.gz -C _site
-          rm -rf _site/paintings/bez-nazvaniya-kopiya-2012
-          rm -f _site/images/paintings/free-copy-2012.jpeg
-          test ! -e _site/paintings/bez-nazvaniya-kopiya-2012
-          sha256sum --check framed-catalog-update.sha256
-          tar -xzf framed-catalog-update.tar.gz -C _site
-          sha256sum --check forest-number-update.sha256
-          tar -xzf forest-number-update.tar.gz -C _site
-          sha256sum --check painting-corrections-update.sha256
-          tar -xzf painting-corrections-update.tar.gz -C _site
-          cat audit-update.part-* > audit-update.tar.gz
-          sha256sum --check audit-update.sha256
-          tar -xzf audit-update.tar.gz -C _site
-          sha256sum --check grot-video-update.sha256
-          tar -xzf grot-video-update.tar.gz -C _site
-          mkdir -p _site/videos/grot
-          cp grot-video-assets/* _site/videos/grot/
-          sha256sum --check grot-video-row-update.sha256
-          tar -xzf grot-video-row-update.tar.gz -C _site
-          sha256sum --check grot-video-thumbnails-update.sha256
-          tar -xzf grot-video-thumbnails-update.tar.gz -C _site
-          sha256sum --check grot-caption-update.sha256
-          tar -xzf grot-caption-update.tar.gz -C _site
-          sha256sum --check grot-order-update.sha256
-          tar -xzf grot-order-update.tar.gz -C _site
-          sha256sum --check grot-description-update.sha256
-          tar -xzf grot-description-update.tar.gz -C _site
-          test -f _site/index.html
+          set -euo pipefail
+          export LC_ALL=C
+          mkdir "$RUNNER_TEMP/archives" _site
+          while read -r checksum archive; do
+            cat snapshot/"$archive".part-* > "$RUNNER_TEMP/archives/$archive"
+          done < snapshot/archives.sha256
+          (cd "$RUNNER_TEMP/archives" && sha256sum --check --strict "$GITHUB_WORKSPACE/snapshot/archives.sha256")
+          for archive in "$RUNNER_TEMP"/archives/*.tar.gz; do
+            tar -xzf "$archive" -C _site
+          done
+          test -s _site/index.html
           node --test scripts/verify-pages-output.test.mjs
           node scripts/verify-pages-output.mjs _site
+          echo "Source commit: $(cat snapshot/source-commit.txt)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
   deploy:
     needs: prepare
     runs-on: ubuntu-latest
